@@ -10,12 +10,20 @@
         <td>${item.governor}</td>
         <td>${item.state}</td>
         <td>${item.years_in_office}</td>
-        <td>${item.sentiment}</td>
+          <td><span class="sentiment-item" data-sentiment="${item.sentiment}">${item.sentiment}</span></td>
         <td><a href="${item.manifesto_link}" target="_blank">View</a></td>
       </tr>
     `).join("");
   }
   
+  function addSentimentClickListeners() {
+  document.querySelectorAll(".sentiment-item").forEach(elem => {
+    elem.addEventListener("click", () => {
+      const sentiment = elem.getAttribute("data-sentiment");
+      alert(`Sentiment: ${sentiment}`); // Replace with custom dialog if needed
+    });
+  });
+}
   function sortData(data, key, ascending = true) {
     return data.sort((a, b) => {
       const valueA = a[key].toUpperCase();
@@ -61,6 +69,7 @@
         addSortingListeners(data);
         addSearchListener(data);
         renderChart(data);
+        addSentimentClickListeners();
     } catch (error) {
         console.error("Error loading JSON file:", error);
     }
