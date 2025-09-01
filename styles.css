@@ -57,4 +57,3 @@ body {
   
   th.sort-asc .sort-indicator { content: "▲"; }
   th.sort-desc .sort-indicator { content: "▼"; }
-  
