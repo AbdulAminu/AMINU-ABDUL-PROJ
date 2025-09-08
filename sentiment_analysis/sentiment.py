@@ -34,7 +34,7 @@ class SentimentAnalyzer:
                         print(f"No text extracted from the article: {url}")
                 article_count += 5
             progress = int(article_count * 100/total_article_count)
-            sys.stdout.write(f"Progress:{'=' * (ceil(progress/10))}>{progress}%\r")
+            sys.stdout.write(f"Performing sentiment analysis...{'=' * (ceil(progress/10))}>{progress}%\r")
             sys.stdout.flush()
             sentiment_for_governor_per_keyword[governor] = sentiment_per_keyword
         with open("sentiment_result.json", "w") as file:
