@@ -2,6 +2,8 @@ from transformers import pipeline
 import json
 from search import SearchProvider
 from statistics import mode
+from math import ceil
+import sys
 
 class SentimentAnalyzer:
     def __init__(self):
@@ -15,6 +17,8 @@ class SentimentAnalyzer:
 
     def perform_sentiment_analysis(self, governor_articles: dict):
         sentiment_for_governor_per_keyword = {}
+        total_article_count = len(governor_articles.keys()) * len(self.campaign_keywords) * 5
+        article_count = 0
         for governor, articles_per_keyword in governor_articles.items():
             sentiment_per_keyword = {}
             for keyword, articles in articles_per_keyword.items():
@@ -28,6 +32,10 @@ class SentimentAnalyzer:
                             sentiment_per_keyword[keyword] = condensed_sentiment_result
                     else:
                         print(f"No text extracted from the article: {url}")
+                article_count += 5
+            progress = int(article_count * 100/total_article_count)
+            sys.stdout.write(f"Progress:{'=' * (ceil(progress/10))}>{progress}%\r")
+            sys.stdout.flush()
             sentiment_for_governor_per_keyword[governor] = sentiment_per_keyword
         with open("sentiment_result.json", "w") as file:
             json.dump(sentiment_for_governor_per_keyword, file)
