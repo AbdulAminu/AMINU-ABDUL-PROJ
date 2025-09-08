@@ -29,7 +29,7 @@ class SentimentAnalyzer:
                     else:
                         print(f"No text extracted from the article: {url}")
             sentiment_for_governor_per_keyword[governor] = sentiment_per_keyword
-        with open("sentiment_result_v2.json", "w") as file:
+        with open("sentiment_result.json", "w") as file:
             json.dump(sentiment_for_governor_per_keyword, file)
         governors_data = self.get_governors_data()
         result = []
@@ -39,9 +39,9 @@ class SentimentAnalyzer:
             governor["sentiment"] = mode(sentiment_per_keyword.values())
             governor["breakdown"] = sentiment_per_keyword
             result.append(governor)
-        with open("governors_data_with_sentiment_v2.json", "w") as file:
+        with open("governors_data_with_sentiment.json", "w") as file:
             json.dump(result, file)
-        print("Sentiment analysis results saved to governors_data_with_sentiment_v2.json")
+        print("Sentiment analysis results saved to governors_data_with_sentiment.json")
 
     def condense_sentiment_result(self, sentiment_result: list) -> str:
         stripped_sentiment_results = [item["label"] for item in sentiment_result]
@@ -73,9 +73,10 @@ class SentimentAnalyzer:
                 articles_per_keyword[keyword] = articles
             articles_for_governor_per_keyword[name] = articles_per_keyword
 
-        output_file = "governor_articles_v2.json"
+        output_file = "governor_articles.json"
         with open(output_file, "w") as file:
             json.dump(articles_for_governor_per_keyword, file)
+            print(f"Governor articles saved to {output_file}")
         return articles_for_governor_per_keyword
 
     def get_cached_governor_articles(self) -> dict:
@@ -83,7 +84,7 @@ class SentimentAnalyzer:
         Loads the cached governor articles from a JSON file.
         """
         try:
-            with open("governor_articles_v2.json", "r") as file:
+            with open("governor_articles.json", "r") as file:
                 data = json.load(file)
                 return data
         except FileNotFoundError:
