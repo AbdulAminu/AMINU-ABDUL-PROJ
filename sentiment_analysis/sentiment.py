@@ -9,7 +9,7 @@ class SentimentAnalyzer:
     def __init__(self):
         self.governor_data_file_name = "governors_data.json"
         self.sentiment_pipeline = pipeline("sentiment-analysis")
-        self.campaign_keywords = ["education", "healthcare", "infrastructure"]
+        self.campaign_keywords = ["education", "healthcare", "infrastructure", "security"]
 
     def analyze(self):
         governor_articles = self.get_governor_articles()
@@ -26,7 +26,7 @@ class SentimentAnalyzer:
                     url = article["url"]
                     main_text = SearchProvider.extract_main_text(url)
                     if main_text:
-                        sentiment_result = self.sentiment_pipeline(main_text, truncation=True, max_length=512)
+                        sentiment_result = self.sentiment_pipeline(main_text, truncation=True)
                         if sentiment_result:
                             condensed_sentiment_result = self.condense_sentiment_result(sentiment_result)
                             sentiment_per_keyword[keyword] = condensed_sentiment_result
