@@ -1,7 +1,7 @@
 from transformers import pipeline
 import json
 from search import SearchProvider
-from statistics import mode
+from statistics import multimode
 from math import ceil
 import sys
 
@@ -44,7 +44,8 @@ class SentimentAnalyzer:
         for governor in governors_data:
             governor_name =  governor["governor"]
             sentiment_per_keyword = sentiment_for_governor_per_keyword[governor_name]
-            governor["sentiment"] = mode(sentiment_per_keyword.values())
+            mode = multimode(sentiment_per_keyword.values())
+            governor["sentiment"] = "NEUTRAL" if len(mode) > 1 else mode[0]
             governor["breakdown"] = sentiment_per_keyword
             result.append(governor)
         with open("governors_data_with_sentiment.json", "w") as file:
